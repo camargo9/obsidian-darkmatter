@@ -142,6 +142,8 @@
   --link-unresolved-decoration-color: var(--lz-text-3);
 
   --code-background: var(--lz-bg-1);
+  --input-shadow: none;
+  --input-shadow-hover: none;
   --code-normal: var(--lz-text);
   --code-comment: var(--lz-text-3);
   --code-keyword: var(--lz-purple);
@@ -258,10 +260,6 @@ body {
 .workspace-split.mod-left-split,
 .workspace-split.mod-right-split {
   border-color: var(--lz-line);
-}
-
-.workspace-leaf-resize-handle {
-  border-color: var(--lz-line) !important;
 }
 
 /* ---------- Header / tabs (como a topbar MESSAGES / PROTOCOLS) ---------- */
@@ -428,11 +426,6 @@ body {
 .cm-link,
 .cm-url {
   text-underline-offset: 3px;
-  text-decoration-color: var(--lz-text-3);
-}
-
-.markdown-rendered a:hover {
-  text-decoration-color: var(--lz-white);
 }
 
 /* ---------- Código (hashes em mono) ---------- */
@@ -445,11 +438,6 @@ body {
   border: 1px solid var(--lz-line);
   border-radius: 2px;
   padding: 0.1em 0.4em;
-}
-
-.markdown-rendered pre,
-.HyperMD-codeblock {
-  background: var(--lz-bg-1) !important;
 }
 
 .markdown-rendered pre {
@@ -477,8 +465,7 @@ body {
 /* ---------- Callouts = cards dos componentes ---------- */
 .callout {
   --callout-radius: 0px;
-  background: var(--lz-bg-1) !important;
-  border: 1px solid var(--lz-line);
+  background: var(--lz-bg-1);
   border-radius: 0;
   padding: 14px 16px;
   mix-blend-mode: normal;
@@ -539,7 +526,6 @@ body {
 
 .markdown-rendered th,
 .markdown-rendered td {
-  border: none !important;
   padding: 10px 14px;
 }
 
@@ -558,17 +544,7 @@ body {
 }
 
 .markdown-rendered tbody td {
-  border-top: 1px solid var(--lz-line) !important;
-  border-bottom: 1px solid var(--lz-line) !important;
   font-size: 0.92em;
-}
-
-.markdown-rendered tbody td:first-child {
-  border-left: 1px solid var(--lz-line) !important;
-}
-
-.markdown-rendered tbody td:last-child {
-  border-right: 1px solid var(--lz-line) !important;
 }
 
 /* ---------- Tags = chips ---------- */
@@ -708,7 +684,7 @@ button,
   font-family: var(--lz-font);
   font-weight: 500;
   font-size: 12px;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 button:not(.clickable-icon) {
@@ -724,19 +700,18 @@ button:not(.clickable-icon):hover {
 
 button.mod-cta,
 .mod-cta {
-  background: var(--lz-white) !important;
-  color: #000000 !important;
-  border: 1px solid var(--lz-white) !important;
+  background: var(--lz-white);
+  color: #000000;
 }
 
 button.mod-cta:hover {
-  background: #d9d9d9 !important;
+  background: #d9d9d9;
 }
 
-button.mod-warning {
-  background: var(--lz-red) !important;
-  color: #000 !important;
-  border-color: var(--lz-red) !important;
+button.mod-warning,
+button.mod-warning:hover {
+  background: var(--lz-red);
+  color: #000;
 }
 
 .clickable-icon {
@@ -763,9 +738,17 @@ select,
 input:focus,
 textarea:focus,
 select:focus,
-.dropdown:focus {
+.dropdown:focus,
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="number"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.dropdown:focus-visible {
   border-color: var(--lz-text-2);
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 input::placeholder,
@@ -982,8 +965,9 @@ input[type="password"],
 input[type="number"],
 textarea,
 select,
-.dropdown {
-  border: none !important;
+.dropdown,
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  border: none;
 }
 
 .workspace-tab-header.is-active {
@@ -996,7 +980,7 @@ select,
 .markdown-rendered tbody td,
 .markdown-rendered tbody td:first-child,
 .markdown-rendered tbody td:last-child {
-  border: none !important;
+  border: none;
 }
 
 /* Botões sem borda ganham fundo para continuarem visíveis */
@@ -1008,7 +992,7 @@ button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):hover {
 }
 .empty-state-action {
   background: var(--lz-bg-2);
-  border: none !important;
+  border: none;
 }
 
 /* Inputs sem borda: fundo levemente mais claro */
@@ -1029,26 +1013,29 @@ select,
   --background-modifier-border: var(--lz-line);
 }
 .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
-  border-right: 1px solid var(--lz-line) !important;
-}
-.workspace-leaf-content[data-type="file-explorer"] .nav-header {
-  border-bottom: 1px solid var(--lz-line) !important;
+  border-right: 1px solid var(--lz-line);
 }
 .workspace-leaf-content[data-type="file-explorer"] .tree-item-children {
-  border-left: 1px solid var(--lz-line) !important;
+  border-left: 1px solid var(--lz-line);
 }
 
 /* ---------- Esconde a barra de ações do explorador (nova nota, pasta, ordenar...) ---------- */
 .workspace-leaf-content[data-type="file-explorer"] .nav-header {
-  display: none !important;
+  display: none;
 }
 
 /* ---------- Explorador: destaque começa DEPOIS da guia de indentação ----------
-   O Obsidian estica cada item até a borda esquerda com estilo inline (!important),
+   O Obsidian estica cada item até a borda esquerda com estilo inline que CSS não sobrescreve,
    então o fundo é pintado como gradiente que só começa após a linha da guia.
    Offset por nível = margem (12px) + guia (1px) + recuo (4px) acumulados. */
 /* --lz-gap = espaço entre a linha da guia e o fundo do item */
-.nav-files-container { --lz-gap: 6px; }
+.nav-files-container {
+  --lz-gap: 6px;
+  /* o fundo nativo fica transparente; o destaque é o gradiente abaixo */
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: transparent;
+}
 .nav-files-container .tree-item-self { --lz-off: 0px; }
 .nav-files-container .tree-item-children .tree-item-self { --lz-off: calc(13px + var(--lz-gap)); }
 .nav-files-container .tree-item-children .tree-item-children .tree-item-self { --lz-off: calc(30px + var(--lz-gap)); }
@@ -1058,8 +1045,8 @@ select,
 
 .nav-files-container .tree-item-self {
   --lz-item-bg: transparent;
-  background-color: transparent !important;
-  background-image: linear-gradient(to right, transparent var(--lz-off), var(--lz-item-bg) var(--lz-off)) !important;
+  background-color: transparent;
+  background-image: linear-gradient(to right, transparent var(--lz-off), var(--lz-item-bg) var(--lz-off));
   border-radius: 0;
 }
 .nav-files-container .tree-item-self:hover {
@@ -1076,13 +1063,13 @@ select,
 /* ---------- Correção: seta dos dropdowns (não repetir o ícone) ---------- */
 select,
 .dropdown {
-  background-repeat: no-repeat !important;
-  background-position: right 8px center !important;
-  background-size: 10px !important;
-  padding-right: 26px !important;
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 10px;
+  padding-right: 26px;
 }
 
 /* ---------- Linha embaixo da aba ativa ---------- */
-.workspace-tab-header.is-active {
-  box-shadow: inset 0 -1px 0 var(--lz-line) !important;
+.workspace-tab-header-container .workspace-tab-header.is-active {
+  box-shadow: inset 0 -1px 0 var(--lz-line);
 }
