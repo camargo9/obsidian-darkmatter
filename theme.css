@@ -1080,3 +1080,21 @@ body .workspace-split .workspace-leaf-resize-handle.is-active {
   background-color: rgba(255, 255, 255, 0.22);
   border-color: rgba(255, 255, 255, 0.22);
 }
+
+/* ---------- Citações dentro de listas (modo de edição) ----------
+   O Obsidian recua a linha com padding inline; o fundo e a barra
+   passam a começar logo antes do texto, sem cruzar as guias da lista. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote[style*="padding-inline-start"] {
+  --lz-quote-gap: 14px;
+  background-color: transparent;
+  background-image: linear-gradient(var(--blockquote-background-color), var(--blockquote-background-color));
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-clip: padding-box;
+  background-position: calc(-1 * var(--lz-quote-gap)) 0;
+  background-size: calc(100% + var(--lz-quote-gap)) 100%;
+}
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote[style*="padding-inline-start"]::before {
+  inset-inline-start: auto;
+  margin-inline-start: calc(-1 * var(--lz-quote-gap));
+}
