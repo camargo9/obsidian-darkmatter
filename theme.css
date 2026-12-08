@@ -1109,3 +1109,46 @@ body .workspace-split .workspace-leaf-resize-handle.is-active {
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote.HyperMD-quote-lazy:not(:has(.cm-formatting-quote, .cm-blockquote-border))::before {
   display: none;
 }
+
+/* ---------- Citações dentro de listas: barra e fundo presos ao ">" ----------
+   Em algumas linhas (ex.: a linha vazia criada com Shift+Enter) o editor não
+   aplica o recuo da lista, e a barra ia para o canto da linha. Aqui a barra e
+   o fundo partem da posição real do ">", então ficam sempre alinhados. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:has(.cm-formatting-quote-1.cm-list-1) {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  background: none;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:has(.cm-formatting-quote-1.cm-list-1)::before {
+  display: none;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1 {
+  position: static;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::before,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::after {
+  content: "\200b";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  color: transparent;
+  pointer-events: none;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::before {
+  width: 1px;
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::after {
+  width: 100vw;
+  z-index: -1;
+  background-color: var(--blockquote-background-color);
+}
+
+/* ---------- Linha de citação vazia dentro de lista ----------
+   Numa linha só com ">" (ex.: criada com Shift+Enter) o editor trata o recuo
+   como espaço comum e não como recuo da lista, e o ">" fica mais à esquerda.
+   Aqui ele recebe o mesmo recuo que o Obsidian dá às linhas da lista. */
+.cm-s-obsidian .HyperMD-quote:not(.HyperMD-list-line) > .cm-hmd-indent-in-quote:has(+ .cm-formatting-quote-1.cm-list-1) > .cm-indent-spacing:last-child {
+  padding-inline-start: calc(var(--list-indent-editing) + var(--list-marker-space));
+}
