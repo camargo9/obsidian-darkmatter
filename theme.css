@@ -376,7 +376,10 @@ body {
   letter-spacing: -0.035em;
   line-height: 1.05;
   color: var(--lz-white);
-  margin-bottom: 0.6em;
+  /* Sublinhado discreto sob o título da nota, ocupando o espaço que sobrava */
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--lz-line);
+  margin-bottom: 0.3em;
 }
 
 .markdown-rendered h1,
