@@ -1050,6 +1050,11 @@ select,
   background-image: linear-gradient(to right, transparent var(--lz-off), var(--lz-item-bg) var(--lz-off));
   border-radius: 0;
 }
+/* Foco no explorador: manter o fundo sem a moldura. */
+.nav-files-container .tree-item-self.has-focus:is(.nav-file-title, .nav-folder-title):not(.is-being-renamed) {
+  box-shadow: none !important;
+}
+
 .nav-files-container .tree-item-self:hover {
   --lz-item-bg: rgba(255, 255, 255, 0.04);
 }
