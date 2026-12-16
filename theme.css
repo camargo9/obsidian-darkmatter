@@ -159,11 +159,11 @@
   --blockquote-border-color: var(--lz-line-strong);
   --blockquote-background-color: var(--lz-bg-1);
   --hr-color: var(--lz-line);
-  --table-border-color: var(--lz-line);
+  --table-border-color: #404040;
   --table-header-background: var(--lz-bg-1);
   --table-header-background-hover: var(--lz-bg-1);
   --table-row-background-hover: var(--lz-bg-2);
-  --table-header-color: var(--lz-text-3);
+  --table-header-color: var(--lz-text-2);
 
   --tag-color: var(--lz-text);
   --tag-color-hover: var(--lz-white);
@@ -520,21 +520,29 @@ body {
   color: rgb(var(--callout-color));
 }
 
-/* ---------- Tabelas = "LIST ROW" ---------- */
+/* ---------- Tabelas ---------- */
 .markdown-rendered table {
-  border-collapse: separate;
-  border-spacing: 0 4px;
-  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
 }
 
 .markdown-rendered th,
 .markdown-rendered td {
-  padding: 10px 14px;
+  border: 1px solid var(--table-border-color);
+}
+
+.markdown-preview-view table {
+  width: 100%;
+}
+
+.markdown-preview-view th,
+.markdown-preview-view td {
+  padding: 8px 12px;
 }
 
 .markdown-rendered thead th {
-  background: transparent;
-  color: var(--lz-text-3);
+  background: var(--table-header-background);
+  color: var(--table-header-color);
   font-weight: 500;
 }
 
@@ -917,7 +925,6 @@ body {
   --status-bar-border-color: transparent;
   --modal-border-color: transparent;
   --prompt-border-color: transparent;
-  --table-border-color: transparent;
   --tag-border-width: 0px;
   --hr-color: var(--lz-line); /* linha horizontal do markdown (conteúdo) */
 }
@@ -975,15 +982,6 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
 
 .workspace-tab-header.is-active {
   box-shadow: none;
-}
-
-/* Tabelas sem bordas */
-.markdown-rendered th,
-.markdown-rendered td,
-.markdown-rendered tbody td,
-.markdown-rendered tbody td:first-child,
-.markdown-rendered tbody td:last-child {
-  border: none;
 }
 
 /* Botões sem borda ganham fundo para continuarem visíveis */
