@@ -1158,3 +1158,13 @@ body .workspace-split .workspace-leaf-resize-handle.is-active {
 .cm-s-obsidian .HyperMD-quote:not(.HyperMD-list-line) > .cm-hmd-indent-in-quote:has(+ .cm-formatting-quote-1.cm-list-1) > .cm-indent-spacing:last-child {
   padding-inline-start: calc(var(--list-indent-editing) + var(--list-marker-space));
 }
+
+
+/* Keep the left ribbon visible on desktop when hidden by the vault. */
+body:not(.is-mobile):not(.show-ribbon) {
+  --ribbon-width: 44px;
+}
+
+body:not(.is-mobile):not(.show-ribbon) .workspace-ribbon.mod-primary:not(.is-hidden) {
+  display: flex;
+}
