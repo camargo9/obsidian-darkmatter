@@ -1051,8 +1051,8 @@ select,
   border-radius: 0;
 }
 /* Foco no explorador: manter o fundo sem a moldura. */
-.nav-files-container .tree-item-self.has-focus:is(.nav-file-title, .nav-folder-title):not(.is-being-renamed) {
-  box-shadow: none !important;
+body .workspace-leaf-content .nav-files-container .tree-item-self.has-focus:is(.nav-file-title, .nav-folder-title):not(.is-being-renamed) {
+  box-shadow: none;
 }
 
 .nav-files-container .tree-item-self:hover {
@@ -1105,60 +1105,37 @@ body .workspace-split .workspace-leaf-resize-handle.is-active {
   margin-inline-start: calc(-1 * var(--lz-quote-gap));
 }
 
-/* ---------- Linhas logo após uma citação, sem o ">" ----------
-   O editor marca como continuação "lazy" da citação qualquer linha que
-   venha logo depois dela, mesmo sem o ">". Só a linha que tem o ">"
-   recebe o fundo e a barra. */
-.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote.HyperMD-quote-lazy:not(:has(.cm-formatting-quote, .cm-blockquote-border)) {
-  background: none;
-}
-.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote.HyperMD-quote-lazy:not(:has(.cm-formatting-quote, .cm-blockquote-border))::before {
-  display: none;
-}
-
-/* ---------- Citações dentro de listas: barra e fundo presos ao ">" ----------
-   Em algumas linhas (ex.: a linha vazia criada com Shift+Enter) o editor não
-   aplica o recuo da lista, e a barra ia para o canto da linha. Aqui a barra e
-   o fundo partem da posição real do ">", então ficam sempre alinhados. */
-.markdown-source-view.mod-cm6.is-live-preview .cm-line:has(.cm-formatting-quote-1.cm-list-1) {
+/* No modo de edição, ancorar o destaque de listas no próprio marcador.
+   Linhas de continuação sem marcador ficam sem fundo e sem barra. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:is(.HyperMD-quote-lazy, .HyperMD-list-line) {
   position: relative;
   isolation: isolate;
-  clip-path: inset(0);
+  overflow: hidden;
   background: none;
 }
-.markdown-source-view.mod-cm6.is-live-preview .cm-line:has(.cm-formatting-quote-1.cm-list-1)::before {
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:is(.HyperMD-quote-lazy, .HyperMD-list-line)::before {
   display: none;
 }
-.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1 {
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote:is(.HyperMD-quote-lazy, .HyperMD-list-line) .cm-formatting-quote-1 {
   position: static;
 }
-.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::before,
-.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::after {
-  content: "\200b";
+/* A linha limita o fundo à área entre o marcador e a borda. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote:is(.HyperMD-quote-lazy, .HyperMD-list-line) .cm-formatting-quote-1::before {
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  color: transparent;
-  pointer-events: none;
-}
-.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::before {
-  width: 1px;
-  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
-}
-.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-formatting-quote-1.cm-list-1::after {
-  width: 100vw;
+  width: 100%;
   z-index: -1;
+  pointer-events: none;
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
   background-color: var(--blockquote-background-color);
 }
 
-/* ---------- Linha de citação vazia dentro de lista ----------
-   Numa linha só com ">" (ex.: criada com Shift+Enter) o editor trata o recuo
-   como espaço comum e não como recuo da lista, e o ">" fica mais à esquerda.
-   Aqui ele recebe o mesmo recuo que o Obsidian dá às linhas da lista. */
-.cm-s-obsidian .HyperMD-quote:not(.HyperMD-list-line) > .cm-hmd-indent-in-quote:has(+ .cm-formatting-quote-1.cm-list-1) > .cm-indent-spacing:last-child {
-  padding-inline-start: calc(var(--list-indent-editing) + var(--list-marker-space));
+/* Citação vazia dentro de uma lista, inclusive após Shift+Enter. */
+.cm-s-obsidian .HyperMD-quote:not(.HyperMD-list-line) > .cm-hmd-indent-in-quote + .cm-formatting-quote-1.cm-list-1 {
+  margin-inline-start: calc(var(--list-indent-editing) + var(--list-marker-space));
 }
-
 
 /* Keep the left ribbon visible on desktop when hidden by the vault. */
 body:not(.is-mobile):not(.show-ribbon) {
