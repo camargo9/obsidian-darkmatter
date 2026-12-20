@@ -876,6 +876,10 @@ textarea::placeholder {
 }
 
 /* ---------- Ribbon ---------- */
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  border-bottom: 0;
+}
+
 .workspace-ribbon {
   border-right: 1px solid var(--lz-line);
 }
